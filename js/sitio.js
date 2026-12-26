@@ -30,15 +30,7 @@ addEventListener('keydown',e=>{if(e.key==='Escape'&&panel.classList.contains('on
 document.addEventListener('click',e=>{const b=e.target.closest('[data-wa-open]');if(b){e.preventDefault();abrir(true,b.dataset.waOpen||'',b.dataset.msg)}});
 $$('.agents').forEach(g=>{const on=abierto();g.innerHTML=EM.asesores.map(a=>`<button class="ag" type="button" data-wa-open="${a.id}"><span class="av">${ini(a.nombre)}</span><span><strong>${a.area}</strong><small>${a.nombre}. ${a.ayuda}.</small></span><span class="st ${on?'on':''}">${on?'En línea':'Fuera de horario'}</span></button>`).join('')});
 /* ---------- hero ---------- */
-const hero=$('.hero');if(hero){const v=$$('video',hero),s=$$('.slide',hero),p=$$('.p',hero),pp=$('[data-pp]',hero);let i=0,t,left=8000,t0,off=reduce.matches;
- const run=()=>{clearTimeout(t);if(off)return;t0=Date.now();t=setTimeout(()=>go(i+1),left)};
- const play=()=>v.forEach(x=>{if(!off)x.play().catch(()=>{});else x.pause()});
- function go(n){i=(n+s.length)%s.length;left=8000;s.forEach((x,k)=>x.classList.toggle('on',k===i));p.forEach((x,k)=>{x.classList.toggle('on',k===i);x.setAttribute('aria-current',k===i)});s.forEach((x,k)=>x.inert=k!==i);play();run()}
- const st=()=>{hero.classList.toggle('paused',off);pp.innerHTML=ic(off?'play':'pause');pp.setAttribute('aria-label',off?'Reproducir':'Pausar')};
- p.forEach((b,k)=>b.onclick=()=>go(k));$('[data-prev]',hero).onclick=()=>go(i-1);$('[data-next]',hero).onclick=()=>go(i+1);
- pp.onclick=()=>{off=!off;if(off){left-=Date.now()-t0||0;left=Math.max(400,left);clearTimeout(t)}else run();play();st()};
- let x0;hero.addEventListener('touchstart',e=>x0=e.touches[0].clientX,{passive:true});hero.addEventListener('touchend',e=>{const d=e.changedTouches[0].clientX-x0;if(Math.abs(d)>50)go(i+(d<0?1:-1))},{passive:true});
- document.addEventListener('visibilitychange',()=>{if(document.hidden)clearTimeout(t);else if(!off)go(i)});st();go(0)}
+const hero=$('.hero');if(hero){$$('.slide',hero).forEach((x,k)=>{x.classList.toggle('on',k===0);x.inert=k!==0})}
 /* ---------- carruseles ---------- */
 $$('.rail').forEach(r=>{const sec=r.closest('section'),a=$('[data-l]',sec),b=$('[data-r]',sec),m=$('.meter i',sec);
  const step=d=>r.scrollBy({left:d*(r.firstElementChild.offsetWidth+18),behavior:reduce.matches?'auto':'smooth'});
