@@ -1,8 +1,8 @@
 {const $=s=>document.querySelector(s),P=window.PRODUCTOS,{ic,card}=TPL,fija=document.body.dataset.app||'';
 const APP=window.APLICACIONES,rango=k=>k<=50?'≤ 50 kg':k<=75?'51 – 75 kg':k<=100?'76 – 100 kg':k<=125?'101 – 125 kg':k<=150?'126 – 150 kg':'> 150 kg';
-const F={app:['Aplicación',p=>p.app,v=>APP[v]],modelo:['Modelo de rueda',p=>[p.modelo]],serie:['Serie',p=>[p.serie]],D:['Ø de rueda (mm)',p=>[''+p.D]],kg:['Capacidad de carga',p=>[rango(p.kg)]],fij:['Fijación',p=>[p.fij]],
+const F={app:['Aplicación',p=>p.app,v=>APP[v]],modelo:['Modelo de rueda',p=>[p.modelo]],serie:['Serie',p=>[p.serie]],D:['Ø de rueda (mm)',p=>[''+p.D]],kg:['Capacidad de carga',p=>[rango(p.kg)]],
  H:['Dimensiones ruedas',p=>[p.H<=90?'Altura hasta 90 mm':p.H<=125?'Altura 91 – 125 mm':'Altura más de 125 mm']],freno:['Bloqueo/Freno',p=>[p.freno]],dur:['Características ruedas',p=>[p.dur,'Banda '+p.mat]],casa:['Categorías ruedas',p=>['Carcasa de '+p.casa.toLowerCase()]],esp:['Funciones especiales',p=>[p.cond?'Conductora':'No conductora',...(p.frenoKey.startsWith('central')?['Control central']:[])]]};
-const main=Object.keys(F).slice(0,6),extra=Object.keys(F).slice(6);let sel={},q='',pag=1,orden='pop',abierto='';const N=9;
+const main=Object.keys(F).slice(0,5),extra=Object.keys(F).slice(5);let sel={},q='',pag=1,orden='pop',abierto='';const N=9;
 for(const k in F)sel[k]=new Set();
 try{const s=JSON.parse(sessionStorage.getItem('em-filtro'));sessionStorage.removeItem('em-filtro');for(const k in s||{})if(sel[k])s[k].forEach(v=>sel[k].add(v))}catch{}
 const base=fija?P.filter(p=>p.app.includes(fija)):P;
