@@ -32,8 +32,8 @@ $$('.agents').forEach(g=>{const on=abierto();g.innerHTML=EM.asesores.map(a=>`<bu
 /* ---------- hero ---------- */
 const hero=$('.hero');if(hero){const v=$$('video',hero),s=$$('.slide',hero),p=$$('.p',hero),pp=$('[data-pp]',hero);let i=0,t,left=8000,t0,off=reduce.matches;
  const run=()=>{clearTimeout(t);if(off)return;t0=Date.now();t=setTimeout(()=>go(i+1),left)};
- const play=()=>v.forEach((x,k)=>{if(k===i&&!off)x.play().catch(()=>{});else x.pause()});
- function go(n){i=(n+v.length)%v.length;left=8000;[v,s,p].forEach(l=>l.forEach((x,k)=>x.classList.toggle('on',k===i)));s.forEach((x,k)=>x.inert=k!==i);p.forEach((x,k)=>x.setAttribute('aria-current',k===i));try{v[i].currentTime=0}catch{}v[(i+1)%v.length].preload='auto';play();run()}
+ const play=()=>v.forEach(x=>{if(!off)x.play().catch(()=>{});else x.pause()});
+ function go(n){i=(n+s.length)%s.length;left=8000;s.forEach((x,k)=>x.classList.toggle('on',k===i));p.forEach((x,k)=>{x.classList.toggle('on',k===i);x.setAttribute('aria-current',k===i)});s.forEach((x,k)=>x.inert=k!==i);play();run()}
  const st=()=>{hero.classList.toggle('paused',off);pp.innerHTML=ic(off?'play':'pause');pp.setAttribute('aria-label',off?'Reproducir':'Pausar')};
  p.forEach((b,k)=>b.onclick=()=>go(k));$('[data-prev]',hero).onclick=()=>go(i-1);$('[data-next]',hero).onclick=()=>go(i+1);
  pp.onclick=()=>{off=!off;if(off){left-=Date.now()-t0||0;left=Math.max(400,left);clearTimeout(t)}else run();play();st()};
