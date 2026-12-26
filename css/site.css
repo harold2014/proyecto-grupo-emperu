@@ -128,7 +128,7 @@ label.f{display:grid;gap:5px;font-size:13px;font-weight:500}.f select,.f input,.
 .app::before{background:linear-gradient(20deg,#01365f 8%,#1475bd)}.app .go{z-index:1}
 @media(min-width:861px){.slide h1,.slide h2{font-size:clamp(50px,min(8vw,12.4vh),112px)}.slide p{margin:18px 0 24px}}
 @media(min-width:861px) and (max-height:760px){.hero .w{padding-top:96px}}
-@media(min-width:861px){.hero .fondo{top:11%;bottom:auto;height:110%;object-position:78% 32%}.hero::after{background:linear-gradient(90deg,rgba(0,20,38,.95) 0,rgba(0,20,38,.8) 30%,rgba(0,20,38,0) 62%),linear-gradient(0deg,rgba(0,20,38,.8),transparent 34%)}}
+@media(min-width:861px){.hero .fondo{top:2%;bottom:auto;height:104%;object-position:78% 40%}.hero::after{background:linear-gradient(90deg,rgba(0,20,38,.95) 0,rgba(0,20,38,.8) 30%,rgba(0,20,38,0) 62%),linear-gradient(0deg,rgba(0,20,38,.55),transparent 28%)}}
 
 /* Ajustes según las capturas del catálogo de referencia */
 .frow{align-items:stretch}.dd>button{height:100%}
