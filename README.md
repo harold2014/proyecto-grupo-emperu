@@ -18,8 +18,7 @@ HTML, CSS y JavaScript, sin framework ni compilación. Para verlo, abre `index.h
 | `js/plantillas.js` | Tarjeta de producto e íconos |
 | `js/sitio.js` | Menú, hero, carruseles, favoritos y WhatsApp |
 | `js/catalogo.js`, `js/producto.js`, `js/favoritos.js` | Lógica de cada página |
-| `js/visor3d.js` | Modelo 3D ya empaquetado (Three.js, licencia MIT). Se carga al abrir el modelo |
-| `js/fuente-3d/` | Código fuente del visor 3D. El sitio no lo carga; no hace falta subirlo |
+| `js/visor3d.js`, `js/fuente-3d/` | Visor 3D (Three.js, licencia MIT). Las fichas no lo usan |
 | `img/marca/` | Logos e isotipos |
 | `img/aplicaciones/` | Fotos de cada aplicación |
 | `img/productos/` | Fotos de cada ficha (`serie-*-1.webp` a `-3.webp`) |
