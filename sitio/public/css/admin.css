@@ -1,0 +1,20 @@
+:root{--navy:#012646;--blue:#0b64a8;--steel:#e4eaef;--line:#cdd7e0;--ink:#0d2438;--mute:#4d6275}
+*{box-sizing:border-box}body{margin:0;background:#f4f7fa;color:var(--ink);font:400 15px/1.5 Poppins,system-ui,sans-serif}
+a{color:var(--blue)}h1,h2{font-family:"Barlow Condensed",sans-serif;margin:0 0 12px}
+.wrap{max-width:1180px;margin:auto;padding:24px}
+.top{background:var(--navy);color:#fff}.top .wrap{display:flex;gap:18px;align-items:center;justify-content:space-between}
+.top a{color:#fff;text-decoration:none}.nav{display:flex;gap:14px;flex-wrap:wrap}
+.card{background:#fff;border:1px solid var(--line);border-radius:6px;padding:20px;margin-bottom:16px}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.stat{background:#fff;border:1px solid var(--line);border-radius:6px;padding:18px}.stat b{display:block;font-size:32px;color:var(--navy)}
+table{width:100%;border-collapse:collapse;background:#fff}th,td{padding:10px 12px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+.btn,button,input[type=submit]{display:inline-flex;align-items:center;justify-content:center;min-height:40px;padding:8px 14px;border:0;border-radius:4px;background:var(--navy);color:#fff;text-decoration:none;cursor:pointer}
+.btn.line,button.line{background:#fff;color:var(--navy);border:1px solid var(--navy)}
+.btn.danger,button.danger{background:#9b2c2c}
+label{display:block;margin:0 0 12px;font-weight:500}input,select,textarea{width:100%;margin-top:6px;padding:9px 10px;border:1px solid var(--line);border-radius:4px;font:inherit}
+.row{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}.checks{display:flex;flex-wrap:wrap;gap:10px 16px}
+.ok{background:#e5f6ec;color:#146c36;padding:10px 12px;border-radius:4px;margin-bottom:14px}
+.err{background:#fdecec;color:#9b2c2c;padding:10px 12px;border-radius:4px;margin-bottom:14px}
+.login{max-width:420px;margin:12vh auto;background:#fff;padding:28px;border-radius:8px;border:1px solid var(--line)}
+.muted{color:var(--mute)}img.thumb{width:56px;height:56px;object-fit:cover;border-radius:4px}
+@media(max-width:800px){.grid,.row{grid-template-columns:1fr}}
